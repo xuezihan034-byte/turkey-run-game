@@ -199,26 +199,25 @@ and `transcripts/BUILD-LOG.md` (Session 6). **One rule v5 violated:**
 
 ## Not done / not attempted
 
-- **GitHub repo — created by the user, push BLOCKED on App selection
-  (2026-11-28 16:27–16:28 UTC):** the user created public repo
-  **`turkey-run-game`** under `xuezihan034-byte`
-  (https://github.com/xuezihan034-byte/turkey-run-game, created
-  2026-11-28T08:27:30Z, default branch `main`, confirmed empty by the
-  connector). The text-file snapshot push then failed at the
-  initialization step with `403 Resource not accessible by
-  integration` — the Muse GitHub App is not selected on this repo, so
-  it cannot write to it. **User step:** open
-  https://github.com/apps/meta-muse-ai/installations/new and select
-  `turkey-run-game` for the Muse GitHub App (or GitHub Settings →
-  Applications → Muse → Configure → select the repo). After that the
-  push can proceed: 12 UTF-8 files via the connector snapshot push
-  (manifest at `/tmp/turkey-push-paths`), plus the 4 binary screenshots
-  — the connector cannot push binaries (`push_files` is UTF-8-only and
-  `create_or_update_file` takes string content), so screenshots go up
-  via the GitHub web UI upload or a `git push` from the user's
-  computer. GitHub About still to set on the web UI before
-  submitting: website on make.fun + topic `makefun` (no connector
-  tool sets repo About).
+- **GitHub repo — created by the user, PUSHED in Session 9
+  (2026-11-28 ~16:53 UTC):** public repo **`turkey-run-game`** under
+  `xuezihan034-byte` (https://github.com/xuezihan034-byte/turkey-run-game,
+  created 2026-11-28T08:27:30Z, default branch `main`). The user
+  installed the Muse GitHub App on All repositories, and the
+  connector snapshot push then succeeded: commit
+  `4d5506acea68afee68f850e105f91e7b7016158f` ("Turkey Run — make.fun
+  turkey-run-game-01 submission", 2026-11-28T08:52:35Z), 12 UTF-8
+  files (manifest `/tmp/turkey-push-paths`). The provider also made
+  an "Initial commit" `14611c5e` one second earlier (empty-repo
+  initialization, as the connector guide warns). All 12 pushed files
+  were read back from GitHub and their blob SHAs match the local
+  files exactly. **Still user-side:** the 4 binary screenshots
+  (`screenshots/01-title.jpg`, `02-gameplay.png`, `03-gameover.png`,
+  `04-escaped.png`) cannot go through the connector (`push_files`
+  is UTF-8-only) — upload them via the GitHub web UI or a `git push`
+  from the user's computer. GitHub About still to set on the web UI
+  before submitting: website on make.fun + topic `makefun` (no
+  connector tool sets repo About).
 - Solana wallet **given** by the user 2026-11-28 16:12:
   `F6GMLECqc5c7VRHhcTSdHT45BcBo1M7aaCnmUKBuY5cq` (verified 44-char
   base58, decodes to 32 bytes). Recorded in `.makefun/owner.json`.
@@ -226,32 +225,35 @@ and `transcripts/BUILD-LOG.md` (Session 6). **One rule v5 violated:**
   (`make.fun entry v1`) must be done by the user in their browser
   with their Phantom wallet. The bounty is escrowed, so every entry
   must be signed by a Solana wallet linked to the account.
-- Transcripts bundle **BUILT in Session 8 (2026-11-28 ~16:44 UTC)**:
-  `transcripts.tar.gz` at the repo root (1,756,361 bytes, sha256
-  `6ce6173ec13e9d722f2263e9ffdba088f8573a662eb94cd312af7e4a1d69a140`),
-  11 real Muse app sessions + `AGENTS.md` + the app system prompt.
-  The kit's pre-submit `check` on the worktree + this bundle passed
-  everything locally checkable (**`ok: true`, `failed: []`**):
-  transcripts_present (11 sessions), transcripts_recorded,
-  thinking_wellformed (1641 messages), thinking_in_window (all 1250
-  timestamps in-window), thinking_reproduces (**99.5% authored —
-  3640/3656 lines**, main.ts 26 authored lines), thinking_turns (570),
-  thinking_priced (70 usage records), thinking_revised (game.js from
-  28 write/edit messages), transcripts_run_record (typed prompt
+- Transcripts bundle **RE-BUNDLED in Session 9 (2026-11-28 ~16:56 UTC)**:
+  `transcripts.tar.gz` at the repo root (1,920,517 bytes, sha256
+  `d69d973e0f346de8146964af0d1215a1eeb7fe663ed23cb2397f2acae8794bd0`),
+  12 real Muse app sessions + `AGENTS.md` + the app system prompt
+  (the 12th session is this Session 9 itself). The kit's pre-submit
+  `check` on the worktree + this bundle passed everything locally
+  checkable (**`ok: true`, `failed: []`**, received
+  2026-11-28T08:56:28Z): transcripts_present (12 sessions),
+  transcripts_recorded, thinking_wellformed (1848 messages, 841 tool
+  results), thinking_in_window (all 1361 timestamps in-window),
+  thinking_reproduces (**99.5% authored — 3758/3775 lines**, main.ts
+  26 authored lines), thinking_turns (657), thinking_priced (81
+  usage records), thinking_revised (game.js from 28 write/edit
+  messages), transcripts_run_record (typed prompt
   "做火鸡逃生游戏，250 USDC", system prompt uploaded, 1 instruction
-  file collected, no MCP servers — verified by grepping the sessions:
-  the only `mcp__` hits are quoted kit docs, no MCP tool was ever
-  called), thinking_own_work, competition_open, snapshot (28 files,
-  4,488,020 bytes), license_osi (MIT), entrypoint (main.ts → node22).
-  Usage rows: 73 copied from `muse.db` (verified per-agent
-  counts/sums against the DB), 70 attached, 3 left out as before the
-  build. **Caveat:** this bundle's usage rows for session
-  `aa2822ea-22de-4a9b-a364-0ef70552016e` (this submission session
-  itself) are 0 — its rows are written only once its run completes —
-  so the TOP-LEVEL agent must re-run the `muse.db` SELECT for that
-  agent id and re-bundle before submitting. The bundle is a snapshot:
-  it does not include work done after 16:44 UTC. Full gate numbers in
-  `transcripts/BUILD-LOG.md` (Session 8).
+  file collected, no MCP servers), thinking_own_work, competition_open,
+  snapshot (28 files, 4,660,050 bytes), license_osi (MIT), entrypoint
+  (main.ts → node22). Usage rows: 84 copied from `muse.db` (the
+  Session 8 file's 73 rows re-verified per-agent against fresh DB
+  aggregates — exact match — plus 10 new parent rows and the 1 row
+  for `aa2822ea-22de-4a9b-a364-0ef70552016e`, 8,871,691 in / 48,836
+  out), 81 attached, 3 left out as before the build. Total priced
+  usage in this bundle: 79,412,724 input / 336,201 output tokens.
+  **Caveat:** this bundle's usage rows for session
+  `75fea6da-d1be-413f-ac8d-d6d91529860a` (this Session 9 itself) are 0
+  — a subagent's rows are written only once its run completes — so
+  the TOP-LEVEL agent should re-run the `muse.db` SELECT for that
+  agent id and re-bundle once more before submitting. Full gate
+  numbers in `transcripts/BUILD-LOG.md` (Sessions 8–9).
 - No human playtest in a desktop Chrome window on this machine (all
   playtests so far were headless Chromium via Playwright). Re-open
   `game/index.html` in desktop Chrome and play one run by hand before
