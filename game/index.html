@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Turkey Run — Escape Thanksgiving Dinner</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="wrap">
+  <h1>🦃 TURKEY RUN</h1>
+  <div class="sub">Escape Thanksgiving dinner — outrun the farmer, dodge the ovens and the carving knives!</div>
+
+  <div id="hud">
+    <span>SCORE <b id="score">0</b></span>
+    <span class="hearts" id="lives">❤❤❤</span>
+    <span>🌽 <b id="corn">0</b></span>
+    <span>⏱ <b id="time">0s</b></span>
+    <span>📏 <b id="dist">0m</b></span>
+    <span>LEVEL <b id="level">1</b></span>
+    <span id="zone">FARMYARD</span>
+    <span id="status">SAFE (for now)</span>
+    <span>🚪 <b id="escape">75s to gate</b></span>
+    <span>💨 DASH <b id="dash">READY</b></span>
+    <span>🔥 COMBO <b id="combo">—</b></span>
+    <span>🪶 <b id="boost">—</b></span>
+  </div>
+
+  <div id="gameBox">
+    <canvas id="game" width="960" height="600"></canvas>
+
+    <div id="titleScreen" class="overlay">
+      <h2>🦃 TURKEY RUN</h2>
+      <p><b>Thanksgiving is coming — and you are the main course.</b><br>
+      Run for your life across the farmyard, then flee into the kitchen.
+      The farmer hunts you, the ovens are hot, and the carving knives are flying.
+      Hide in the bushes, jump over danger, dash past the farmer — and reach the
+      back door when it opens to escape.</p>
+      <p class="keys">⌨️ MOVE: WASD / Arrows &nbsp;•&nbsp; 🖱️ MOUSE: steer — turkey follows your cursor<br>
+      🦘 JUMP: SPACE (jump over knives, ovens and the farmer) &nbsp;•&nbsp; ⚡ DASH: SHIFT or CLICK<br>
+      🌿 HIDE: stand still in a bush for a moment (0.4s) — the farmer then searches the bush &nbsp;•&nbsp; ⏸ PAUSE: P or Esc &nbsp;•&nbsp; 🔊 SOUND: M &nbsp;•&nbsp; ↻ RESTART: R</p>
+      <p>🌽 Corn +10 &nbsp; 🌾 Wheat +25 &nbsp; 🎃 Pumpkin +50 &amp; +1 ❤ (up to 5 ❤) &nbsp; 🪶 Golden feather: +30 &amp; 5s speed boost<br>
+      🔥 Grab food in a row for a COMBO (up to ×3) — getting hit breaks it &nbsp;•&nbsp; 🪤 Watch for the farmer's snare traps — dash off cooldown, after a short hold, to break free!<br>
+      🚪 At 75s the back door opens on the OPPOSITE side from you — follow the golden arrow!<br>
+      🔪 Knife / 🔥 Oven / 👨‍🌾 Farmer = lose a life</p>
+      <button class="bigbtn" id="startBtn">▶ START RUNNING</button>
+      <p style="font-size:13px;color:#d9b380">3 lives. Every 20 seconds the farm gets faster and meaner. Fully offline — no downloads, no internet.</p>
+    </div>
+
+    <div id="pauseScreen" class="overlay hidden">
+      <h3>⏸ PAUSED</h3>
+      <p>Take a breath, turkey. The farmer is waiting…</p>
+      <button class="bigbtn" id="resumeBtn">▶ RESUME</button>
+    </div>
+
+    <div id="overScreen" class="overlay hidden">
+      <h3>🍗 CAUGHT!</h3>
+      <p id="overText">The farmer got you. Thanksgiving dinner is served…</p>
+      <p style="font-size:20px">Final score: <b id="finalScore" style="color:#ffd166">0</b> &nbsp;•&nbsp; Survived: <b id="finalTime">0s</b> &nbsp;•&nbsp; Best: <b id="bestScore">0</b></p>
+      <button class="bigbtn" id="restartBtn">↻ RUN AGAIN</button>
+      <p style="font-size:13px;color:#d9b380">Press R or click the button to play again.</p>
+    </div>
+
+    <div id="escapedScreen" class="overlay hidden">
+      <h3>🎉 ESCAPED!</h3>
+      <p>You slipped out the back door and Thanksgiving is cancelled — for you, at least.</p>
+      <p style="font-size:20px">Final score: <b id="escScore" style="color:#ffd166">0</b> &nbsp;•&nbsp; Escaped in: <b id="escTime">0s</b> &nbsp;•&nbsp; Best: <b id="escBest">0</b></p>
+      <button class="bigbtn" id="restartBtnEsc">↻ RUN AGAIN</button>
+      <p style="font-size:13px;color:#d9b380">Press R or click the button to play again.</p>
+    </div>
+  </div>
+
+  <div id="controls">
+    <button id="pauseBtn">⏸ Pause (P)</button>
+    <button id="jumpBtn">🦘 Jump (Space)</button>
+    <button id="dashBtn">💨 Dash (Shift)</button>
+    <button id="soundBtn">🔊 Sound: On</button>
+    <button id="restartBtn2">↻ Restart (R)</button>
+  </div>
+  <div class="foot">
+    <b>How to win:</b> stay moving, jump over knives and ovens, hide in a bush when the farmer loses you,
+    dash to slip past him, chain pickups for a combo, grab a golden feather for a speed boost, dodge his snare traps,
+    and reach the gold gate after 75 seconds to escape — it opens on the opposite side from you, so follow the golden arrow.
+    At 40 seconds you flee from the farmyard into the kitchen — more ovens, less room, and pots instead of hay bales.
+    Pumpkins can raise you to 5 ❤.
+    <br>100% offline: no network requests, no external fonts, images or CDN. All art is drawn live on canvas.
+  </div>
+</div>
+
+<script src="js/audio.js"></script>
+<script src="js/sprites.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
